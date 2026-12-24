@@ -18,7 +18,9 @@ I also didn't want to end with just a chart. I wanted something a team could use
 
 ## See it in action
 
-![Demo: moving the check-in day, setting next steps on the contact list, and comparing lead sources](docs/images/demo.gif)
+![StallPoint in five seconds: leads flow through the sales pipeline, signed shops pile up at the stall point before a first sale, and the stalled shops become a weekly contact list with a next step for each](docs/images/demo.gif)
+
+The interactive page lets you:
 
 - **Pick a check-in day.** Drag the slider to see how many shops you'd have to contact, and how many would have been fine without you.
 - **Work the list.** Each shop gets a next step: call, fix the listing, or escalate.
