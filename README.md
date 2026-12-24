@@ -18,7 +18,7 @@ I also didn't want to end with just a chart. I wanted something a team could use
 
 ## See it in action
 
-![StallPoint in five seconds: leads flow through the sales pipeline, signed shops pile up at the stall point before a first sale, and the stalled shops become a weekly contact list with a next step for each](docs/images/demo.gif)
+![StallPoint in five seconds. Track: leads flow through the sales pipeline. Detect: 56% of signed shops get stuck before a first sale. Analyze: a chart shows how many still have no sale by day 90. Act: stalled shops become a contact list with a next step for each](docs/images/demo.gif)
 
 The interactive page lets you:
 
