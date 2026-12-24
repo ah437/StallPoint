@@ -2,7 +2,7 @@
 
 StallPoint looks at what happens after a sales team wins a customer. Using real data from Olist, a Brazilian e-commerce company, I found that **56% of newly signed shops had no recorded sale in their first 90 days**. The project spots those shops early and gives a sales rep a list of who to contact each week.
 
-![StallPoint in eight seconds. Track: leads flow through the sales pipeline. Detect: 56% of tracked shops get stuck before a first sale. Analyze: a chart shows how many still have no sale by day 90. Act: stalled shops become a contact list with a next step for each](docs/images/overview.gif)
+![StallPoint in ten seconds. Track: leads flow through the sales pipeline. Detect: 56% of tracked shops get stuck before a first sale. Analyze: a chart shows how many still have no sale by day 90. Act: stalled shops become a contact list with a next step for each](docs/images/overview.gif)
 
 ## The problem
 
