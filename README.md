@@ -2,7 +2,7 @@
 
 StallPoint looks at what happens after a sales team wins a customer. Using real data from Olist, a Brazilian e-commerce company, I found that **56% of newly signed shops had no recorded sale in their first 90 days**. The project spots those shops early and gives a sales rep a list of who to contact each week.
 
-![Each dot is one shop, placed by the day of its first sale. The green block on the right is the 374 shops with no sale by day 90.](docs/images/overview.png)
+![StallPoint overview: 56% of tracked shops had no sale in 90 days, with a chart of first sales by days since signing](docs/images/overview.png)
 
 ## The problem
 
@@ -18,7 +18,7 @@ I also didn't want to end with just a chart. I wanted something a team could use
 
 ## See it in action
 
-![Demo: moving the check-in day, choosing next steps for sellers, and comparing lead sources](docs/images/demo.gif)
+![Demo: moving the check-in day, setting next steps on the contact list, and comparing lead sources](docs/images/demo.gif)
 
 - **Pick a check-in day.** Drag the slider to see how many shops you'd have to contact, and how many would have been fine without you.
 - **Work the list.** Each shop gets a next step: call, fix the listing, or escalate.

@@ -1,113 +1,81 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StallPoint seller review</title>
-<meta name="claude:search" content="StallPoint studies why newly signed marketplace sellers stall, using public data from Olist, a Brazilian e-commerce company. Drag a check-in day across a field of 665 dots, work a weekly seller queue, see a targeting idea that failed, and compare lead sources. Oxblood, shell pink and chartreuse with tall condensed type. Also: sales operations case study, seller onboarding dashboard, RevOps and GTM analysis.">
-
+<meta name="claude:search" content="StallPoint is a seller onboarding dashboard built on public data from Olist, a Brazilian e-commerce company. It shows how many newly signed shops make a first sale, lets you test a check-in day, lists shops to contact by rep, and compares lead sources. Plain business app look: white panels, grey text, teal accent, tabs and tables. Also: sales operations dashboard, RevOps case study.">
 <style>
-@font-face{font-family:"Sofia Sans";font-weight:400;font-display:swap;src:url(fonts/sofia-sans-latin-400-normal.woff2)}@font-face{font-family:"Sofia Sans";font-weight:600;font-display:swap;src:url(fonts/sofia-sans-latin-600-normal.woff2)}@font-face{font-family:"Sofia Sans";font-weight:700;font-display:swap;src:url(fonts/sofia-sans-latin-700-normal.woff2)}@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:800;font-display:swap;src:url(fonts/sofia-sans-extra-condensed-latin-800-normal.woff2)}
-:root{color-scheme:light dark;--ox:#4b0d24;--pink:#f8dfdc;--lime:#d3e34b;--bg:light-dark(#fdf3f1,#1d060e);--soft:light-dark(#f8dfdc,#320b1a);--ink:light-dark(#2c0715,#fbe9e6);--dim:light-dark(#74414f,#d3a5ad);--line:light-dark(#e4bdbb,#5c2436);--bar:light-dark(#4b0d24,#f0a9ad);--bar2:light-dark(#a9b92a,#d3e34b)}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2)}@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f8,#14181b);--card:light-dark(#fff,#1c2226);--ink:light-dark(#1b2329,#e8ecee);--dim:light-dark(#5b6670,#9fabb3);--line:light-dark(#dfe3e6,#323b41);--pri:light-dark(#0f6b66,#4db3ab);--soft:light-dark(#e6f1f0,#1f3533);--mute:light-dark(#a9b4bb,#5d6a72);--on:light-dark(#fff,#10201f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
-section,footer{padding:clamp(36px,5vw,72px) max(5vw,16px)}section>*,footer>*{max-width:1240px;margin-inline:auto}
-h1,h2,.big{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:.95;margin:0;text-wrap:balance}
-h1{font-size:clamp(42px,7vw,84px)}h2{font-size:clamp(36px,5vw,60px)}h3{margin:0;font-size:18px}.big{font-size:clamp(36px,5vw,60px);font-variant-numeric:tabular-nums}
-p{margin:12px 0 0;max-width:64ch}small{font-size:14px}
-button,select{font:600 16px "Sofia Sans",system-ui,sans-serif;min-height:44px;border-radius:22px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:0 16px;cursor:pointer}
-:focus-visible{outline:3px solid var(--lime);outline-offset:2px;box-shadow:0 0 0 2px #2c0715}
-svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}h1,h2,h3,p{margin:0}h1{font-size:24px;line-height:1.3;font-weight:600}h2{font-size:16px;font-weight:600}p.s{color:var(--dim);margin-top:4px;max-width:75ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+button,select,input[type=search]{font:500 14px Inter,system-ui,sans-serif;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:0 12px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}a{color:var(--pri)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:left;font-weight:500;color:var(--dim);font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line)}td{padding:10px 12px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}.n{text-align:right}
+@media(max-width:640px){.w{padding:0 16px}.card{padding:16px}button,select,input[type=search]{min-height:44px;font-size:16px}
+.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack tr:last-child{border:0}.stack td{display:flex;justify-content:space-between;align-items:center;gap:16px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--dim);font-size:13px;text-align:left}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <style>
-.hero{background:var(--ox);color:var(--pink);padding-top:20px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;margin-bottom:clamp(20px,3vw,36px)}.logo svg{width:36px;height:24px}
-.hero p{color:#efc3c4}.field{position:relative;margin-top:20px}canvas{display:block;width:100%;touch-action:pan-y}
-#tip{min-height:24px;font-size:15px;color:#efc3c4;margin:6px auto 0;max-width:1240px}
-input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(#efc3c4,#efc3c4) center/100% 2px no-repeat;cursor:ew-resize}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:38px;border-radius:11px;background:var(--lime);border:0}
-input[type=range]::-moz-range-thumb{width:22px;height:38px;border-radius:11px;background:var(--lime);border:0}
-.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}.ctl label{font-weight:600}
-.hero button{border-color:var(--pink);color:var(--pink)}
-.reads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:18px}.reads .big{color:#fff}.reads div:first-child .big{color:var(--lime)}
-@media(max-width:700px){.reads{grid-template-columns:1fr 1fr}}
+header{background:var(--card);border-bottom:1px solid var(--line)}header .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 32px}.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;padding:14px 0}.logo svg{width:24px;height:24px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:-12px}nav a{flex:none;padding:16px 12px 14px;color:var(--dim);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent}nav a[aria-current=page]{color:var(--ink);border-color:var(--pri)}
+main.w{padding-top:28px;padding-bottom:48px}main>section{display:none}main>section.on{display:block}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0 16px}.kpi .card{padding:16px 20px}.kpi b{display:block;font-size:28px;font-weight:600;line-height:1.3}.kpi span{color:var(--dim);font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px}@media(max-width:860px){.kpi{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}@media(max-width:640px){header .w{display:block}.logo{padding-bottom:4px}.kpi{gap:12px}.kpi .card{padding:14px}.kpi b{font-size:24px}}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--dim)}#ch{display:block;width:100%;height:290px;margin-top:12px;touch-action:pan-y}#tip{min-height:21px;font-size:14px;color:var(--dim);margin-top:6px}
+input[type=range]{width:100%;height:40px;margin:6px 0 0;accent-color:var(--pri)}.res{border-top:1px solid var(--line);margin-top:8px}.res div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.res div:last-child{border:0;padding-bottom:0}.res b{font-weight:600;font-variant-numeric:tabular-nums}
 </style>
-<section class="hero">
-<div class="logo"><svg viewBox="0 0 36 24" aria-hidden="true"><circle cx="6" cy="17" r="5" fill="#f8dfdc"/><path d="M17 1v22" stroke="#f8dfdc" stroke-width="2.5"/><circle cx="29" cy="17" r="5" fill="#d3e34b"/></svg>StallPoint</div>
-<h1>56% of new sellers had no recorded sale in their first 90 days</h1>
-<p>Olist is a Brazilian company that puts small shops onto big marketplaces. Each dot is one shop its sales team signed, placed by the day of its first sale. The block on the right never got there in time.</p>
-<div class="field"><canvas id="cv" role="img" aria-label="Dot plot of 665 signed sellers by days to first sale. 374 had no sale by day 90."></canvas></div>
-<div id="tip">Point at a dot to see the seller.</div>
-<div class="ctl"><label for="lim">Check in on day <span id="lv">30</span></label><button id="rs">Reset to day 30</button></div>
-<input type="range" id="lim" min="0" max="90" value="30">
-<div class="reads"><div><div class="big" id="r1"></div>sellers to contact</div><div><div class="big" id="r4"></div>would have sold by day 90 anyway</div><div><div class="big" id="r2"></div>of those contacted stay stalled</div><div><div class="big" id="r3"></div>days left to help before day 90</div></div>
-<p><small>Check in early and you have time to help, but you also call shops that were fine. Wait and you call fewer of them, with less time left. That trade-off is the policy decision.</small></p>
-</section>
-<style>
-.top{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:end}.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.prog{height:10px;border-radius:5px;background:var(--soft);margin-top:20px;overflow:hidden}.prog i{display:block;height:100%;background:var(--bar)}
-.q{list-style:none;padding:0;margin-top:8px}.q li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 90px auto;gap:6px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.q b{display:block}.q span{color:var(--dim);font-size:15px}.q .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.acts{display:flex;gap:8px;flex-wrap:wrap}.acts button{display:flex;gap:7px;align-items:center;padding:0 13px}
-.acts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-@media(max-width:860px){.q li{grid-template-columns:minmax(0,1fr) auto}.q .a{grid-column:1}.q .v{grid-row:1;grid-column:2}.acts{grid-column:1/-1}}@media(max-width:480px){.acts button{flex:1;justify-content:center;padding:0 8px;font-size:15px}.acts svg{display:none}}
-</style>
-<section>
-<div class="top"><div><h2>Every stalled seller needs a next step</h2><p>These 73 shops had no recorded sale on the last day of data, but were still inside their first 90 days. Those closest to the deadline come first. Choices stay in your browser and are a demonstration.</p></div>
-<div class="pick"><label for="mg">Rep</label><select id="mg"></select><button id="undo">Undo</button></div></div>
-<div class="prog"><i id="pb"></i></div><p id="pt"></p>
-<ul class="q" id="q"></ul><button id="more" style="margin-top:20px;display:block">Show 6 more</button>
-</section>
-<style>
-.fc{background:var(--soft)}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,5vw,72px);margin-top:28px}@media(max-width:760px){.two{grid-template-columns:1fr}}
-.row{margin-top:14px}.row div:first-child{display:flex;justify-content:space-between;gap:12px}.row b{font-variant-numeric:tabular-nums;white-space:nowrap}.track{position:relative;height:22px;margin-top:4px}.track i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--line)}.track.on i{background:var(--bar)}.track.act i{background:var(--bar2)}
-</style>
-<section class="fc"><h2>We tried to predict who would stall. It did not hold up</h2>
-<p>Sellers were split by lead type into those expected to do well and the rest, using only earlier sellers. The first test looked like a breakthrough. The second nearly erased it, so StallPoint checks in with everyone instead of targeting a few.</p>
-<div class="two" id="fc"></div>
-<p><small>Bars show the share of sellers with a sale within 90 days. The groups were learned from earlier signings and tested on later ones.</small></p></section>
-<style>
-.gtm{background:var(--lime);color:#2c0715;--ink:#2c0715}.gtm .two{align-items:start}.pr{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid #8f9c26}.pr label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}.pr input{width:22px;height:22px;accent-color:#4b0d24;flex:none}.pr em{font-style:normal;font-weight:400;margin-left:auto}
-.b{display:grid;grid-template-columns:74px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:15px}.b i{height:12px;border-radius:0 4px 4px 0;background:#4b0d24}.b.r i{background:#fff}.b span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.out{background:#4b0d24;color:#f8dfdc;padding:clamp(20px,3vw,36px);border-radius:4px}.out .big{color:#d3e34b;margin-top:18px}.out .big:first-of-type{margin-top:12px}@media(min-width:761px){.out{position:sticky;top:20px}}
-</style>
-<section class="gtm"><h2>Social and email bring 23% of leads but 10% of signed sellers</h2>
-<p>These are the 5,998 leads first contacted from January to May 2018, and each one takes a rep’s time to qualify. Tick the sources you would stop sending to reps and see what is lost.</p>
-<div class="two"><div id="pr"></div><div class="out"><h3>If reps stop working the ticked sources</h3><div class="big" id="g1"></div>fewer leads to qualify<div class="big" id="g2"></div>of signed sellers lost<div class="big" id="g3"></div>signed per 100 leads, up from 13.0<p><small>Marketing cost is not in the data, and “unknown” sources sign well, so fix source tracking before cutting any budget.</small></p></div></div></section>
-<style>
-.wk{background:var(--ox);color:var(--pink)}.wk ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:32px}.wk li{border-top:2px solid var(--pink);padding-top:16px}.wk li.k{border-color:var(--lime)}.wk li.k svg{color:var(--lime)}.wk svg.i{width:32px;height:32px;margin-bottom:10px}.wk h3{color:#fff}.wk li p{color:#efc3c4;margin-top:4px;font-size:16px}
-@media(max-width:900px){.wk ol{grid-template-columns:1fr 1fr}}@media(max-width:480px){.wk ol{grid-template-columns:1fr}.wk li{display:grid;grid-template-columns:48px 1fr}.wk li p{grid-column:2}}
-</style>
-<section class="wk"><h2>The weekly routine that keeps it from coming back</h2><ol id="wk"></ol></section>
-<style>.ev dt{font-weight:700;font-size:18px}.ev dd{margin:2px 0 18px;color:var(--dim)}.ev dl{margin:16px 0 0}.fx{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}.fx b{flex:none;font-variant-numeric:tabular-nums}footer{background:var(--soft);padding-block:28px}a{color:inherit}</style>
-<section class="ev"><h2>What this can and cannot tell you</h2><div class="two"><dl><dt>Real</dt><dd>The company, leads, signings and orders. Olist released them with names replaced by codes.</dd><dt>Read with care</dt><dd>“No sale” means none in the orders Olist released. If those are only a sample, the true share is lower.</dd><dt>Demonstration only</dt><dd>The choices in the weekly queue. Olist has not used this tool.</dd><dt>Not claimed</dt><dd>No sales gain. Whether a check-in call helps has to be tested with a pilot.</dd></dl>
-<div><h3>Gaps found while checking the data</h3><div id="fx" style="margin-top:12px"></div></div></div></section>
-<footer><div>StallPoint is an independent analysis and is not affiliated with Olist. Data: <a href="https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist">Marketing Funnel</a> and <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Brazilian E-Commerce</a> by Olist, CC BY-NC-SA 4.0.</div></footer>
+<header><div class="w"><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0f6b66"/><path d="M5 17l5-6 3 2h6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>StallPoint</div>
+<nav><a href="#overview">Overview</a><a href="#sellers">Sellers to contact</a><a href="#sources">Lead sources</a><a href="#method">Data and method</a></nav></div></header>
+<main class="w">
+<section id="s-overview"><h1>Seller activation</h1><p class="s">How many newly signed shops make a first sale. Based on public data from Olist, a Brazilian company that helps small shops sell on online marketplaces.</p>
+<div class="kpi" id="kpi"></div>
+<div class="two"><div class="card"><h2>Shops with a first sale, by days since signing</h2><svg id="ch" role="img" aria-label="Line chart. The share of shops with a first sale rises to 44 percent by day 90."></svg><div id="tip"></div></div>
+<div class="card"><h2>Check-in day</h2><p class="s">Contact every shop that has no sale by this day.</p><label for="lim" style="display:block;margin-top:14px;font-weight:500">Day <span id="lv"></span></label><input type="range" id="lim" min="7" max="85" value="30"><div class="res" id="res"></div><button id="rs" style="margin-top:16px">Reset to day 30</button></div></div></section>
+<style>.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 12px}.bar input{flex:1 1 200px;max-width:320px}.bar span{margin-left:auto;color:var(--dim);font-size:14px}.pg{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:var(--dim);font-size:14px}.pg div{display:flex;gap:8px}#tb td{padding-block:7px}.late{color:light-dark(#a3401b,#eb9a78);font-weight:500}</style>
+<section id="s-sellers"><h1>Sellers to contact</h1><p class="s">Shops with no recorded sale that signed 14 to 90 days before the data ends (August 29, 2018). Next steps are saved in your browser only and are for demonstration.</p>
+<div class="bar"><input type="search" id="find" placeholder="Search category or seller" aria-label="Search category or seller"><select id="rep" aria-label="Rep"></select><span id="cnt"></span></div>
+<div class="card" style="padding:4px 8px"><table class="stack"><thead><tr><th>Seller<th>Category<th>Rep<th class="n">Days since signing<th class="n">Days left<th>Next step</tr></thead><tbody id="tb"></tbody></table></div>
+<div class="pg"><span id="pt"></span><div><button id="pv">Previous</button><button id="nx">Next</button></div></div></section>
+<style>.m{height:8px;border-radius:2px;background:var(--pri)}.mt{background:var(--soft);border-radius:2px;width:100%}#st input{width:18px;height:18px;accent-color:var(--pri);vertical-align:-4px;margin:0 10px 0 0}#st label{cursor:pointer;display:inline-block;padding:3px 0}@media(max-width:640px){#st .mc{display:none}}</style>
+<section id="s-sources"><h1>Lead sources</h1><p class="s">Leads first contacted from January to May 2018. Tick a source to see what happens if reps stop working it.</p>
+<div class="two" style="margin-top:20px"><div class="card" style="padding:4px 8px"><table class="stack"><thead><tr><th>Source<th class="n">Leads<th class="n">Signed<th class="n">Signed rate<th class="mc" style="width:24%"></tr></thead><tbody id="st"></tbody></table></div>
+<div class="card" style="align-self:start"><h2>If ticked sources are dropped</h2><div class="res" id="sr" style="margin-top:14px"></div><p class="s" style="margin-top:14px;font-size:14px">Marketing cost is not in the data. “Unknown” sources sign well, so source tracking should be fixed before any budget is cut.</p></div></div></section>
+<style>#s-method .card{margin-top:16px}#s-method .card p{margin-top:6px;max-width:75ch}</style>
+<section id="s-method"><h1>Data and method</h1>
+<div class="card"><h2>What the data covers</h2><p>8,000 leads and 842 signed shops from 2017 and 2018, joined to their orders. The headline uses the 665 shops that signed at least 90 days before the data ends.</p><p>“No sale” means no sale in the orders Olist made public. If those are only part of its orders, the true figure is lower.</p></div>
+<div class="card"><h2>Predicting which shops will stall</h2><p>Lead type was tested as a predictor on two time periods. It worked in the first test and not in the second, so the contact list includes every shop.</p><table class="stack" style="margin-top:8px"><thead><tr><th>Test period<th class="n">Expected to do well<th class="n">Everyone else<th class="n">Difference</tr></thead><tbody id="tt"></tbody></table></div>
+<div class="card"><h2>Missing information</h2><table class="stack" style="margin-top:8px"><tbody><tr><td data-l="Field">Signed shops with no company status<td class="n" data-l="Missing">779 of 842<tr><td data-l="Field">Signed shops showing zero declared revenue<td class="n" data-l="Missing">797 of 842<tr><td data-l="Field">Leads with no source recorded<td class="n" data-l="Missing">60 of 8,000</tbody></table></div>
+<p class="s" style="margin-top:20px">StallPoint is an independent student project and is not affiliated with Olist. Data: <a href="https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist">Marketing Funnel</a> and <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Brazilian E-Commerce</a> by Olist, CC BY-NC-SA 4.0.</p></section>
+</main>
 <script>{
-const D=/*DATA*/,$=i=>document.getElementById(i),N=n=>n.toLocaleString('en-US'),P=x=>Math.round(x*100)+'%',T=s=>{s=s.replace(/_/g,' ');return s[0].toUpperCase()+s.slice(1)};
-const all=D.sellers.map(([day,seg,rep,ok,id])=>({day,seg,rep,ok,id})),live=all.filter(s=>s.ok),dead=all.filter(s=>!s.ok),cv=$('cv'),lim=$('lim');let pts=[],hot=null;
-function draw(){const W=cv.clientWidth,small=W<600,H=small?290:380,r=devicePixelRatio||1,g=cv.getContext('2d'),L=+lim.value,y0=H-30;cv.width=W*r;cv.height=H*r;cv.style.height=H+'px';g.scale(r,r);
-const p=small?7:12,rows=Math.floor((y0-34)/p),cols=Math.ceil(dead.length/rows),bx=W-cols*p,LW=bx-(small?18:44),n=Math.floor(LW/p),st={};pts=[];lim.style.width=LW+'px';
-const dot=(x,y,s,c)=>{pts.push([x,y,s]);g.beginPath();g.arc(x,y,p*.41,0,7);g.fillStyle=s===hot?'#fff':c;g.fill()};
-for(const s of live){const b=Math.min(n-1,Math.floor(s.day/91*n)),k=st[b]=(st[b]||0)+1;dot((b+.5)*LW/n,y0-(k-.5)*p,s,s.day>L?'#f8dfdc':'#b0586b')}
-dead.forEach((s,i)=>dot(bx+(i%cols+.5)*p,y0-(Math.floor(i/cols)+.5)*p,s,'#d3e34b'));
-g.fillStyle='#efc3c4';g.fillRect(0,y0+2,LW,1);g.fillRect(bx,y0+2,W-bx,1);g.font='14px "Sofia Sans",sans-serif';for(const t of [0,30,60,90]){g.textAlign=t===90?'right':t?'center':'left';g.fillText(t||'Day 0',t/90*LW,H-6)}
-g.textAlign='right';g.fillText(small?'None by 90':'None by day 90',W,H-6);const lx=L/90*LW,f=L>60;g.fillStyle='#fff';g.fillRect(lx,0,2,y0+2);g.font='700 16px "Sofia Sans",sans-serif';g.textAlign=f?'right':'left';g.fillText('Day '+L,lx+(f?-8:10),15)}
-function reads(){const L=+lim.value,late=live.filter(s=>s.day>L).length,c=late+dead.length;$('lv').textContent=L;$('r1').textContent=N(c);$('r4').textContent=N(late);$('r2').textContent=P(dead.length/c);$('r3').textContent=90-L;draw()}
+const D=/*DATA*/,$=i=>document.getElementById(i),N=n=>n.toLocaleString('en-US'),P=(x,d=0)=>(x*100).toFixed(d)+'%',T=s=>{s=s.replace(/_/g,' ');return s[0].toUpperCase()+s.slice(1)};
+// tabs
+const tabs=['overview','sellers','sources','method'];
+function route(){const t=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'overview';for(const x of tabs)$('s-'+x).classList.toggle('on',x===t);for(const a of document.querySelectorAll('nav a'))a.getAttribute('href')==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(t==='overview')draw()}
+// overview
+const total=D.sellers.length,sold=d=>D.sellers.filter(s=>s[3]&&s[0]<=d).length,active=sold(90),stalled=total-active,cum=Array.from({length:91},(_,d)=>sold(d)),lim=$('lim');let hov=null;
+$('kpi').innerHTML=[[P(stalled/total),'No sale in 90 days'],[N(total),'Shops tracked'],[N(active),'Sold within 90 days'],[N(D.queue.length),'On the current contact list']].map(([b,s])=>`<div class="card"><b>${b}</b><span>${s}</span></div>`).join('');
+function draw(){const s=$('ch'),W=s.clientWidth;if(!W)return;const H=290,l=40,r=14,t=12,b=34,x=d=>l+d/90*(W-l-r),y=v=>H-b-v/.5*(H-b-t),L=+lim.value,line=cum.map((c,d)=>`${d?'L':'M'}${x(d).toFixed(1)} ${y(c/total).toFixed(1)}`).join('');s.setAttribute('viewBox',`0 0 ${W} ${H}`);const f=L>55;
+s.innerHTML=[0,.1,.2,.3,.4,.5].map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end">${P(v)}</text>`).join('')+[0,15,30,45,60,75,90].map(d=>`<text x="${x(d)}" y="${H-12}" text-anchor="${d===90?'end':'middle'}">${d||'0'}</text>`).join('')+`<line x1="${x(L)}" x2="${x(L)}" y1="${t}" y2="${H-b}" stroke="var(--dim)" stroke-dasharray="4 4"/><text x="${x(L)+(f?-8:8)}" y="${t+12}" text-anchor="${f?'end':'start'}">Check-in, day ${L}</text><path d="${line}" fill="none" stroke="var(--pri)" stroke-width="2.5" stroke-linejoin="round"/>`+(hov===null?'':`<line x1="${x(hov)}" x2="${x(hov)}" y1="${t}" y2="${H-b}" stroke="var(--mute)"/>`)+[hov===null?L:hov].map(d=>`<circle cx="${x(d)}" cy="${y(cum[d]/total)}" r="5" fill="var(--pri)" stroke="var(--card)" stroke-width="2"/>`).join('');
+const d=hov===null?L:hov;$('tip').textContent=`Day ${d}: ${N(cum[d])} of ${N(total)} shops (${P(cum[d]/total)}) had made a first sale.`;s._x=[l,W-l-r]}
+function reads(){const L=+lim.value,late=active-cum[L],c=late+stalled;$('lv').textContent=L;$('res').innerHTML=[['Shops to contact',N(c)],['Would sell by day 90 anyway',N(late)],['Still no sale by day 90',N(stalled)],['Days left to help',90-L]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');draw()}
 lim.oninput=reads;$('rs').onclick=()=>{lim.value=30;reads()};
-cv.onpointermove=cv.onpointerdown=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let m=300,h=null;for(const q of pts){const z=(q[0]-x)**2+(q[1]-y)**2;if(z<m){m=z;h=q[2]}}if(h!==hot){hot=h;$('tip').textContent=h?`Seller ${h.id}, ${T(h.seg).toLowerCase()}. ${h.ok?`First sale on day ${h.day}.`:h.day===null?'No recorded sale.':`First sale on day ${h.day}, after the 90-day window.`} Signed by ${h.rep}.`:'Point at a dot to see the seller.';draw()}};
-const ro=new ResizeObserver(draw);ro.observe(cv.parentNode);document.fonts&&document.fonts.load('700 16px "Sofia Sans"').then(draw,()=>{});
-const I={re:'<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',cl:'<path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/>',es:'<path d="M12 20V4M5 11l7-7 7 7"/>',ck:'<path d="M4 6h16M4 12h10M4 18h6M16 17l2 2 4-5"/>',fl:'<path d="M12 3v18M5 16h.01M5 12h.01M19 16h.01M19 12h.01M19 8h.01"/>',sd:'<path d="M3 11l18-8-7 18-3-7z"/>',fo:'<path d="M3 20h18M6 16v-4M12 16V8M18 16V4"/>'},ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
-let dec=[],shown=6;try{dec=JSON.parse(localStorage.getItem('stallpoint-sellers'))||[]}catch(e){}
-$('mg').innerHTML=['All reps',...[...new Set(D.queue.map(q=>q[1]))].sort()].map(m=>`<option>${m}</option>`).join('');
-function queue(){const m=$('mg').value,L=D.queue.filter(q=>m==='All reps'||q[1]===m),map=new Map(dec),done=L.filter(q=>map.has(q[0]));
-$('pb').style.width=done.length/L.length*100+'%';$('pt').textContent=`${done.length} of ${L.length} sellers have a next step.`;$('undo').disabled=!dec.length;$('undo').style.opacity=dec.length?1:.45;
-$('q').innerHTML=L.slice(0,shown).map(([id,rep,seg,lt,age,left])=>`<li><div><b>${T(seg)}</b><span>Seller ${id}, ${T(lt).toLowerCase()} lead</span></div><div class="a"><b>Signed ${age} days ago</b><span>${rep}</span></div><div class="v">${left?left+(left===1?' day':' days')+' left':'Last day'}</div><div class="acts">${[['re','Call'],['cl','Fix listing'],['es','Escalate']].map(([k,t])=>`<button data-d="${id}" data-k="${k}" aria-pressed="${map.get(id)===k}">${ic(k)}${t}</button>`).join('')}</div></li>`).join('');$('more').style.display=shown>=L.length?'none':'block'}
-const save=()=>{try{localStorage.setItem('stallpoint-sellers',JSON.stringify(dec))}catch(e){}queue()};
-$('q').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {d,k}=b.dataset,was=new Map(dec).get(d);dec=dec.filter(x=>x[0]!==d);if(was!==k)dec.push([d,k]);save();$('q').querySelector(`[data-d="${d}"][data-k="${k}"]`)?.focus()};
-$('undo').onclick=()=>{dec.pop();save()};$('mg').onchange=()=>{shown=6;queue()};$('more').onclick=()=>{shown+=6;queue()};
-$('fc').innerHTML=D.tests.map((t,i)=>`<div><h3>${['Test 1: sellers signed April to May','Test 2: sellers signed March to May'][i]}</h3>${['Expected to do well','Everyone else'].map((n,j)=>`<div class="row"><div><span>${n}</span><b>${Math.round(t[j])}% active</b></div><div class="track ${j?'':'on'}"><i style="width:${t[j]/60*100}%"></i></div></div>`).join('')}<p><b>Gap: ${Math.round(t[0]-t[1])} points</b></p></div>`).join('');
-const S=D.sources,L0=S.reduce((a,s)=>a+s[1],0),W0=S.reduce((a,s)=>a+s[2],0),big=S.filter(s=>s[1]>100&&s[0]!=='other'),on=new Set(['social','email']);
-$('pr').innerHTML='<h3>Share of leads and of signed sellers</h3>'+big.map((s,i)=>`<div class="pr"><label><input type="checkbox" id="p${i}" ${on.has(s[0])?'checked':''}>${T(s[0])}<em>${(s[2]/s[1]*100).toFixed(1)} signed per 100</em></label>${[['Leads',s[1]/L0,''],['Signed',s[2]/W0,'r']].map(([t,v,c])=>`<div class="b ${c}"><span>${t}</span><i style="width:${v/.34*100}%"></i><span>${P(v)}</span></div>`).join('')}</div>`).join('');
-function gtm(){const x=big.filter((s,i)=>$('p'+i).checked),l=x.reduce((a,s)=>a+s[1],0),w=x.reduce((a,s)=>a+s[2],0);$('g1').textContent=P(l/L0);$('g2').textContent=P(w/W0);$('g3').textContent=((W0-w)/(L0-l)*100).toFixed(1)}$('pr').onchange=gtm;
-$('wk').innerHTML=[['ck','Load and check','Stop the run if a critical data check fails.'],['fl','Flag','List signed shops with no sale, from day 14 to day 90.'],['sd','Send','Each rep gets their own list on Monday.'],['re','Act','Call, fix the listing or escalate within seven days.',1],['fo','Learn','Track who sold after contact, and move the check-in day each quarter.']].map(([k,t,x,h])=>`<li class="${h?'k':''}">${ic(k)}<h3>${t}</h3><p>${x}</p></li>`).join('');
-$('fx').innerHTML=[['Signed sellers with no company status','779 of 842'],['Declared monthly revenue left at zero','797 of 842'],['Leads with no source recorded','60 of 8,000'],['Sellers signed before first contact','1']].map(x=>`<div class="fx"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
-reads();queue();gtm()}</script></body></html>
+$('ch').onpointermove=e=>{const [l,w]=$('ch')._x,d=Math.round((e.clientX-$('ch').getBoundingClientRect().left-l)/w*90);hov=Math.max(0,Math.min(90,d));draw()};$('ch').onpointerleave=()=>{hov=null;draw()};
+const ro=new ResizeObserver(draw);ro.observe($('ch').parentNode);
+// sellers
+let dec={},page=0;try{dec=JSON.parse(localStorage.getItem('stallpoint-steps'))||{}}catch(e){}
+$('rep').innerHTML=['All reps',...[...new Set(D.queue.map(q=>q[1]))].sort()].map(x=>`<option>${x}</option>`).join('');
+function rows(){const q=$('find').value.trim().toLowerCase(),r=$('rep').value,L=D.queue.filter(x=>(r==='All reps'||x[1]===r)&&(!q||x[0].includes(q)||T(x[2]).toLowerCase().includes(q))),pp=10,pages=Math.max(1,Math.ceil(L.length/pp));page=Math.min(page,pages-1);
+$('tb').innerHTML=L.slice(page*pp,page*pp+pp).map(([id,rep,seg,lt,age,left])=>`<tr><td data-l="Seller">${id}<td data-l="Category">${T(seg)}<td data-l="Rep">${rep}<td class="n" data-l="Days since signing">${age}<td class="n" data-l="Days left"><span class="${left<=7?'late':''}">${left}</span><td data-l="Next step"><select data-id="${id}" aria-label="Next step for ${id}">${['Not started','Call','Fix listing','Escalate'].map(o=>`<option ${dec[id]===o?'selected':''}>${o}</option>`).join('')}</select></tr>`).join('')||'<tr><td colspan="6">No sellers match.</tr>';
+$('cnt').textContent=`${D.queue.filter(x=>dec[x[0]]).length} of ${D.queue.length} have a next step`;$('pt').textContent=L.length?`${page*pp+1}–${Math.min(L.length,page*pp+pp)} of ${L.length}`:'0 sellers';$('pv').disabled=!page;$('nx').disabled=page>=pages-1}
+$('tb').onchange=e=>{const {id}=e.target.dataset;if(e.target.value==='Not started')delete dec[id];else dec[id]=e.target.value;try{localStorage.setItem('stallpoint-steps',JSON.stringify(dec))}catch(x){}$('cnt').textContent=`${D.queue.filter(x=>dec[x[0]]).length} of ${D.queue.length} have a next step`};
+$('find').oninput=$('rep').onchange=()=>{page=0;rows()};$('pv').onclick=()=>{page--;rows()};$('nx').onclick=()=>{page++;rows()};
+// sources
+const S=D.sources,A=S.reduce((a,s)=>a+s[1],0),B=S.reduce((a,s)=>a+s[2],0),on=new Set(['social','email']),mx=Math.max(...S.map(s=>s[2]/s[1]));
+$('st').innerHTML=S.map(([o,l,w],i)=>`<tr><td data-l="Source"><label><input type="checkbox" id="src${i}" ${on.has(o)?'checked':''}>${T(o)}</label><td class="n" data-l="Leads">${N(l)}<td class="n" data-l="Signed">${N(w)}<td class="n" data-l="Signed rate">${P(w/l,1)}<td class="mc"><div class="mt"><div class="m" style="width:${w/l/mx*100}%"></div></div></tr>`).join('');
+function src(){const x=S.filter((s,i)=>$('src'+i).checked),l=x.reduce((a,s)=>a+s[1],0),w=x.reduce((a,s)=>a+s[2],0);$('sr').innerHTML=[['Fewer leads to work',P(l/A)],['Signed shops lost',P(w/B)],['Signed rate today',P(B/A,1)],['Signed rate after',A-l?P((B-w)/(A-l),1):'–']].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}$('st').onchange=src;
+// method
+$('tt').innerHTML=D.tests.map((t,i)=>`<tr><td data-l="Test period">${['Signed April to May 2018','Signed March to May 2018'][i]}<td class="n" data-l="Expected to do well">${Math.round(t[0])}%<td class="n" data-l="Everyone else">${Math.round(t[1])}%<td class="n" data-l="Difference">${Math.round(t[0]-t[1])} points</tr>`).join('');
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});reads();rows();src();route()}</script></body></html>
