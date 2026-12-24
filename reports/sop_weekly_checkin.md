@@ -1,0 +1,20 @@
+# SOP: weekly seller check-in
+
+**Purpose:** every new seller with no sale gets a next step within seven days.
+**Owner:** sales operations. **Status:** proposed, not used at Olist.
+
+| Step | Who | When | Action |
+| --- | --- | --- | --- |
+| 1 | Sales ops | Monday 9:00 | Run `python automation/weekly_run.py`. If a critical check fails, fix the data first. |
+| 2 | Sales ops | Monday 10:00 | Send each rep their list. Sellers closest to day 90 are at the top. |
+| 3 | Rep | By Friday | Choose one next step per seller and record the date. |
+| 4 | Sales ops | Next Monday | Escalate sellers with no next step after seven days. |
+| 5 | Sales ops | Monthly | Compare first sales between contacted and uncontacted sellers. |
+
+## Next steps
+- **Call:** the seller has not listed products or has gone quiet.
+- **Fix listing:** products are live but photos, price or stock are holding them back.
+- **Escalate:** the block is technical, such as an integration or account problem.
+
+## During the pilot
+Do not contact sellers in the comparison group early. It would hide whether the check-in works.

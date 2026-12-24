@@ -1,0 +1,23 @@
+// First create a parameter: Modeling > New parameter > Numeric range,
+// name "Check-in day", 0 to 90, step 1, default 30.
+Tracked Sellers = CALCULATE(COUNTROWS(dim_seller), dim_seller[tracked] = 1)
+Active Sellers = CALCULATE([Tracked Sellers], dim_seller[active_90] = 1)
+Stalled Sellers = [Tracked Sellers] - [Active Sellers]
+Stalled Share = DIVIDE([Stalled Sellers], [Tracked Sellers])
+
+Would Sell Anyway =
+VAR CheckIn = SELECTEDVALUE('Check-in day'[Check-in day], 30)
+RETURN CALCULATE([Active Sellers], FILTER(dim_seller, dim_seller[days_to_first_sale] > CheckIn))
+
+Sellers To Contact = [Would Sell Anyway] + [Stalled Sellers]
+Stalled Share Of Contacts = DIVIDE([Stalled Sellers], [Sellers To Contact])
+
+Queue Size = COUNTROWS(FILTER(dim_seller,
+    ISBLANK(dim_seller[first_sale]) && dim_seller[days_since_signing] >= 14 && dim_seller[days_since_signing] <= 90))
+
+Leads = COUNTROWS(fact_lead)
+Signed = SUM(fact_lead[signed])
+Signed Rate = DIVIDE([Signed], [Leads])
+Share Of Leads = DIVIDE([Leads], CALCULATE([Leads], ALL(fact_lead[origin])))
+Share Of Signed = DIVIDE([Signed], CALCULATE([Signed], ALL(fact_lead[origin])))
+Sales Value In 90 Days = CALCULATE(SUM(fact_order[item_value]), fact_order[days_after_signing] <= 90, dim_seller[tracked] = 1)
