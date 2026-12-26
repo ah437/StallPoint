@@ -6,5 +6,6 @@
 - Lead source results use leads first contacted from January 2018, because recorded wins only start in December 2017.
 - The two targeting tests share some sellers. Training sellers' 90-day results were not all known on the test start dates, so a live version would do no better than shown.
 - Minutes per check-in, rep hours and the pilot's target gain are assumptions, marked in yellow in Excel.
+- The 15% commission and R$40 hourly staff cost in the business case are assumptions, not Olist figures.
 - Rep names are generated labels. Olist's own IDs are codes.
 - The current process is assumed; the data does not describe it.

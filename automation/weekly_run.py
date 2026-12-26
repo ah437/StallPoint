@@ -1,7 +1,9 @@
 """Weekly StallPoint run: check the data, list stalled sellers per rep, log the result.
 Usage, from the project folder:  python automation/weekly_run.py
+Add --pilot to list only day-30 sellers in the check-in group and keep the comparison group off rep lists.
 """
 import csv
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
@@ -36,7 +38,7 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def main():
+def main(pilot=False):
     start = time.perf_counter()
     con = connect()
     failed = []
@@ -53,9 +55,24 @@ def main():
     print(f"\n{headline['stalled']} of {headline['tracked_sellers']} tracked sellers "
           f"({headline['stalled_pct']}%) had no sale within 90 days")
 
-    by_rep = table(con, "05_queue.sql")
+    for old in out.glob("queue_*.csv"):
+        old.unlink()  # a rep with nobody to contact this week must not keep last week's list
+    (out / "comparison_group_do_not_contact.csv").unlink(missing_ok=True)
+    view = "queue"
+    if pilot:
+        table(con, "10_pilot_groups.sql")
+        view = "(SELECT * FROM pilot_queue WHERE pilot_group = 'check-in')"
+        held = con.execute("SELECT seller_id, rep, signed_on, days_left FROM pilot_queue "
+                           "WHERE pilot_group = 'comparison' ORDER BY seller_id").fetchall()
+        write_csv(out / "comparison_group_do_not_contact.csv",
+                  [dict(zip(["seller_id", "rep", "signed_on", "days_left"], r)) for r in held])
+        print(f"{len(held)} comparison sellers held back. For sales ops only, not for reps")
+        by_rep = [{"rep": r, "to_contact": n} for r, n in con.execute(
+            f"SELECT rep, COUNT(*) FROM {view} GROUP BY rep ORDER BY rep").fetchall()]
+    else:
+        by_rep = table(con, "05_queue.sql")
     for row in by_rep:
-        cur = con.execute("SELECT * FROM queue WHERE rep = ? ORDER BY rep_rank", [row["rep"]])
+        cur = con.execute(f"SELECT * FROM {view} WHERE rep = ? ORDER BY rep_rank", [row["rep"]])
         columns = [c[0] for c in cur.description]
         rows = [dict(zip(columns, r), decision="", decided_on="") for r in cur.fetchall()]
         write_csv(out / f"queue_{row['rep'].replace(' ', '_').lower()}.csv", rows)
@@ -73,4 +90,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(pilot="--pilot" in sys.argv)

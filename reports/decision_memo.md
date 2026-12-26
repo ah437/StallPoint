@@ -14,8 +14,9 @@
 - Among active sellers, the top 10% brought in 65% of first-90-day sales value.
 
 ## What it costs
-- To detect a 10-point improvement, the pilot needs about 736 sellers. At 2018 signing rates that is about six months, plus up to 90 days for results.
+- To detect a 10-point improvement, the pilot needs about 736 sellers. At the February to May 2018 pace that is about six months, plus up to 90 days for results. At the June to August pace it would be about 21 months, so confirm the current pace first.
 - At an assumed 20 minutes per check-in, that is about 123 hours for the 368 sellers contacted.
+- With assumed costs and commission, a check-in needs a lift of about 9 points to break even. See the [business case](business_case.md).
 
 ## What we considered and rejected
 - **Contact only sellers likely to stall.** Lead type separated them by 24 points in one test and 4 in another. That is not reliable enough.

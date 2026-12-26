@@ -40,6 +40,7 @@ GitHub runs the tests and the script every Monday. The data is from 2017 and 201
 - **Most stalled shops stay stalled.** Of 665 shops I could follow for 90 days, 374 had no sale in that time. Only 53 of those sold something later.
 - **There's no perfect day to check in.** On day 30 you'd contact 554 shops, but 180 of them would have made a sale by day 90 anyway. If you wait longer, you make fewer calls but have less time to help.
 - **Social media and email leads rarely sign.** They made up 23% of leads but only 10% of signed shops.
+- **Checking in isn't free money.** With my cost and commission assumptions, it has to turn about 9 more sellers in every 100 active just to break even. That's why I recommend a pilot. [The business case](reports/business_case.md) shows the math.
 - **I couldn't predict who would stall.** Lead type looked like a great clue in my first test, with a 24-point gap. In the second test the gap was only 4 points, so I dropped the idea. The list includes everyone instead.
 
 ## Run it
@@ -49,6 +50,7 @@ You need Python 3.10 or newer.
 ```bash
 pip install -r requirements.txt
 python automation/weekly_run.py   # creates the lists in output/
+python automation/weekly_run.py --pilot   # holds back a comparison group
 pytest                            # checks the main numbers
 ```
 
@@ -58,9 +60,9 @@ pytest                            # checks the main numbers
 | --- | --- |
 | `sql/` | The queries behind every number |
 | `automation/` | The weekly script and file exports |
-| `excel/` | A model for call workload and planning a pilot |
+| `excel/` | A model for call workload, break-even and planning a pilot |
 | `docs/` | The interactive page |
-| `reports/` | A short [decision memo](reports/decision_memo.md), the [weekly process](reports/sop_weekly_checkin.md) and my [assumptions](reports/assumptions.md) |
+| `reports/` | A short [decision memo](reports/decision_memo.md), [process map](reports/process_map.md), [business case](reports/business_case.md), [rollout plan](reports/rollout_plan.md), the [weekly process](reports/sop_weekly_checkin.md) and my [assumptions](reports/assumptions.md) |
 | `tests/` | Checks that the numbers are still right |
 | `powerbi/`, `salesforce/` | Data and setup steps for the next two pieces |
 
