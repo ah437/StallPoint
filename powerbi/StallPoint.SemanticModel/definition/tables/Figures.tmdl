@@ -1,0 +1,116 @@
+/// All calculations, in one place
+table Figures
+	lineageTag: 28a8bec8-c49b-521d-b215-3e07e1fc27b8
+
+	/// Signed at least 90 days before the data ends
+	measure 'Tracked sellers' = COALESCE(CALCULATE(COUNTROWS(Seller), Seller[Tracked] = 1), 0)
+		formatString: #,0
+		displayFolder: Stalled
+		lineageTag: be25da39-9047-5737-9982-c732aa9eeadc
+
+	/// First recorded sale by day 90
+	measure 'Active sellers' = COALESCE(CALCULATE(COUNTROWS(Seller), Seller[Tracked] = 1, Seller[Active by day 90] = 1), 0)
+		formatString: #,0
+		displayFolder: Stalled
+		lineageTag: f033b8fa-6d3d-593c-9e7c-4b0a8681a06a
+
+	/// No recorded sale by day 90
+	measure 'Stalled sellers' = [Tracked sellers] - [Active sellers]
+		formatString: #,0
+		displayFolder: Stalled
+		lineageTag: 20714172-bb92-53d7-adb3-7dd001ed1699
+
+	/// Stalled sellers out of tracked sellers
+	measure 'Stalled share' = DIVIDE([Stalled sellers], [Tracked sellers])
+		formatString: 0.0%
+		displayFolder: Stalled
+		lineageTag: a5b8b28f-05cf-54fe-b714-0ac27ab45a73
+
+	/// Stalled at day 90, but sold something later
+	measure 'Sold after day 90' = COALESCE(CALCULATE(COUNTROWS(Seller), Seller[Tracked] = 1, Seller[Days to first sale] > 90), 0)
+		formatString: #,0
+		displayFolder: Stalled
+		lineageTag: bea9a897-00d5-55ba-aaae-b8acbbb555db
+
+	/// Contacted on the check-in day, but would have sold by day 90 without it. Uses day 30 when no day is picked
+	measure 'Would sell anyway' = CALCULATE([Active sellers], FILTER(Seller, Seller[Days to first sale] > SELECTEDVALUE('Check-in option'[Check-in day], 30)))
+		formatString: #,0
+		displayFolder: Stalled
+		lineageTag: ee493e5b-c7e0-59e1-a390-3872ada566fe
+
+	/// Everyone with no sale by the check-in day
+	measure 'Sellers to contact' = [Would sell anyway] + [Stalled sellers]
+		formatString: #,0
+		displayFolder: Stalled
+		lineageTag: 4746ff69-13a1-5d9f-b5a8-41ad45574807
+
+	/// No sale yet, signed 14 to 90 days ago. Blank instead of zero, so tables only show these sellers
+	measure 'In work list' = CALCULATE(COUNTROWS(Seller), ISBLANK(Seller[Days to first sale]), Seller[Days since signing] >= 14, Seller[Days since signing] <= 90)
+		formatString: #,0
+		displayFolder: Work list
+		lineageTag: 3b5bb1d4-e73c-5468-88b2-3df56aa2dd95
+
+	/// Same count, with zero instead of blank
+	measure 'Work list size' = COALESCE([In work list], 0)
+		formatString: #,0
+		displayFolder: Work list
+		lineageTag: 64a427e4-5b71-5d83-b7b9-de0099959bf0
+
+	/// On the work list with 14 days or less until day 90
+	measure 'Two weeks or less' = COALESCE(CALCULATE([In work list], Seller[Days left] <= 14), 0)
+		formatString: #,0
+		displayFolder: Work list
+		lineageTag: ac5ff65e-2b14-56c2-b9d9-d9a190549344
+
+	/// Reps who have at least one seller to contact
+	measure 'Reps with sellers' = COALESCE(CALCULATE(DISTINCTCOUNT(Seller[Rep]), ISBLANK(Seller[Days to first sale]), Seller[Days since signing] >= 14, Seller[Days since signing] <= 90), 0)
+		formatString: #,0
+		displayFolder: Work list
+		lineageTag: 4c0d9804-bf79-5d3b-be6c-fe1926bfbdc9
+
+	/// Assumes 20 minutes for each check-in
+	measure 'Hours needed' = [Work list size] * 20 / 60
+		formatString: 0.0
+		displayFolder: Work list
+		lineageTag: 175b67c1-4056-5a76-8033-83688bdc909b
+
+	/// First contacted from January 2018. Earlier wins are missing from the data
+	measure 'Leads' = CALCULATE(COUNTROWS(Lead), Lead[First contact] >= DATE(2018, 1, 1))
+		formatString: #,0
+		displayFolder: Lead sources
+		lineageTag: 972216a2-461d-56f4-8482-67b996c5cb6f
+
+	/// Leads that became sellers
+	measure 'Signed' = CALCULATE(SUM(Lead[Signed flag]), Lead[First contact] >= DATE(2018, 1, 1))
+		formatString: #,0
+		displayFolder: Lead sources
+		lineageTag: fcd24bd0-62e2-51ed-863e-a052eb066231
+
+	/// Leads that signed
+	measure 'Signed share' = DIVIDE([Signed], [Leads])
+		formatString: 0.0%
+		displayFolder: Lead sources
+		lineageTag: cdc1744b-28f7-5ee6-82f3-1dca48093ce4
+
+	/// This source out of all leads
+	measure 'Share of leads' = DIVIDE([Leads], CALCULATE([Leads], ALL(Lead[Source])))
+		formatString: 0.0%
+		displayFolder: Lead sources
+		lineageTag: 4ebf81de-660b-5af5-9587-9245e989f658
+
+	/// This source out of all signed sellers
+	measure 'Share of signed' = DIVIDE([Signed], CALCULATE([Signed], ALL(Lead[Source])))
+		formatString: 0.0%
+		displayFolder: Lead sources
+		lineageTag: 9f8eb63c-206a-5cdf-bde3-3749bb0a5f5e
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: 9b855b46-541a-57ea-bc32-eae035404859
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition Figures = m
+		mode: import
+		source = #table(type table [Placeholder = Int64.Type], {})

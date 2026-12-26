@@ -1,0 +1,101 @@
+/// One row for each signed seller
+table Seller
+	lineageTag: a2feb3f5-4b3d-5d6b-96d7-fd9bb35fceb6
+
+	column 'Seller key'
+		dataType: string
+		isHidden
+		lineageTag: a54471b5-afa5-52b5-95ea-603db3b918b2
+		summarizeBy: none
+		sourceColumn: Seller key
+
+	column Rep
+		dataType: string
+		lineageTag: 9a6e4f40-a01c-5b5d-b03e-8ce363d8474a
+		summarizeBy: none
+		sourceColumn: Rep
+
+	column 'Lead type'
+		dataType: string
+		lineageTag: bcb2acd3-ccaf-5516-b019-c8a490f34e16
+		summarizeBy: none
+		sourceColumn: Lead type
+
+	column Segment
+		dataType: string
+		lineageTag: 30888bfd-85ef-5b95-8232-972f2c52377e
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column Source
+		dataType: string
+		lineageTag: 16de8c85-e516-5a02-94ce-0ed16a7369a4
+		summarizeBy: none
+		sourceColumn: Source
+
+	column 'Signed on'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3d745f43-ddf7-5922-a191-2941b114ea31
+		summarizeBy: none
+		sourceColumn: Signed on
+
+	column 'Days to first sale'
+		dataType: int64
+		formatString: 0
+		lineageTag: e5c40915-873a-5720-a251-cafd867e1a4d
+		summarizeBy: none
+		sourceColumn: Days to first sale
+
+	column 'Days since signing'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8318f0bc-eed9-508d-849e-84b40bc3475e
+		summarizeBy: none
+		sourceColumn: Days since signing
+
+	column Tracked
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4473ed30-72bc-52bc-8941-5a5b175ecc51
+		summarizeBy: none
+		sourceColumn: Tracked
+
+	column 'Active by day 90'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 76259c0a-ccf3-5b35-8b17-5e1335e59ca5
+		summarizeBy: none
+		sourceColumn: Active by day 90
+
+	column Seller
+		dataType: string
+		lineageTag: 15c78a31-bdc3-5368-98ad-2f960bc6a561
+		summarizeBy: none
+		sourceColumn: Seller
+
+	column 'Days left'
+		dataType: int64
+		formatString: 0
+		lineageTag: b265afe3-54ce-53e7-bf11-61d087f16920
+		summarizeBy: none
+		sourceColumn: Days left
+
+	column 'Signed month'
+		dataType: string
+		lineageTag: 22dd8205-08ab-5d77-ba5f-4a7daa2142f2
+		summarizeBy: none
+		sourceColumn: Signed month
+
+	partition Seller = m
+		mode: import
+		source =
+				let
+					Loaded = Load("dim_seller", {{"seller_id", type text, "Seller key"}, {"rep", type text, "Rep"}, {"lead_type", type text, "Lead type"}, {"segment", type text, "Segment"}, {"origin", type text, "Source"}, {"signed_on", type date, "Signed on"}, {"days_to_first_sale", Int64.Type, "Days to first sale"}, {"days_since_signing", Int64.Type, "Days since signing"}, {"tracked", Int64.Type, "Tracked"}, {"active_90", Int64.Type, "Active by day 90"}}),
+					Step1 = Table.AddColumn(Loaded, "Seller", each "Seller " & Text.Start([Seller key], 8), type text),
+					Step2 = Table.AddColumn(Step1, "Days left", each 90 - [Days since signing], Int64.Type),
+					Step3 = Table.AddColumn(Step2, "Signed month", each Date.ToText([Signed on], [Format = "yyyy-MM", Culture = "en-US"]), type text)
+				in
+					Step3

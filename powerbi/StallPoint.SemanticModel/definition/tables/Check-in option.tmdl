@@ -1,0 +1,14 @@
+/// Days on which the team could check in. Not linked to anything on purpose
+table 'Check-in option'
+	lineageTag: e5293641-3951-54b0-872f-da72cb7c0654
+
+	column 'Check-in day'
+		dataType: int64
+		formatString: 0
+		lineageTag: 019411cb-9c9b-5372-adec-8a50e033fced
+		summarizeBy: none
+		sourceColumn: Check-in day
+
+	partition 'Check-in option' = m
+		mode: import
+		source = #table(type table [#"Check-in day" = Int64.Type], {{7}, {14}, {21}, {30}, {45}, {60}, {75}})
