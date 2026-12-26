@@ -80,4 +80,6 @@ pytest                            # checks the main numbers
 
 ## Credits
 
+I used Claude, an AI assistant, to help write the code and documents.
+
 The data comes from Olist's public [Marketing Funnel](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist) and [Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) datasets, shared under CC BY-NC-SA 4.0. This is my own independent project and isn't connected to Olist. More details are in [data/README.md](data/README.md).
