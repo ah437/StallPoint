@@ -1,0 +1,35 @@
+/// One row for each lead
+table Lead
+	lineageTag: 920aa9a1-a52c-559b-9135-292f3dcc2c4b
+
+	column 'Lead key'
+		dataType: string
+		isHidden
+		lineageTag: 523696c7-c318-5e4e-be0c-82d09e63a502
+		summarizeBy: none
+		sourceColumn: Lead key
+
+	column Source
+		dataType: string
+		lineageTag: 3f09bcda-957b-55f9-8caf-c8bd20284896
+		summarizeBy: none
+		sourceColumn: Source
+
+	column 'First contact'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 897aa896-ebab-5fe5-b5c9-5f2413083441
+		summarizeBy: none
+		sourceColumn: First contact
+
+	column 'Signed flag'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 77158bb9-a26f-525e-9d43-6afac684cf2d
+		summarizeBy: none
+		sourceColumn: Signed flag
+
+	partition Lead = m
+		mode: import
+		source = Load("fact_lead", {{"mql_id", type text, "Lead key"}, {"origin", type text, "Source"}, {"first_contact", type date, "First contact"}, {"signed", Int64.Type, "Signed flag"}})

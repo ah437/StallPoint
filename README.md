@@ -64,7 +64,8 @@ pytest                            # checks the main numbers
 | `docs/` | The interactive page |
 | `reports/` | A short [decision memo](reports/decision_memo.md), [process map](reports/process_map.md), [business case](reports/business_case.md), [rollout plan](reports/rollout_plan.md), the [weekly process](reports/sop_weekly_checkin.md) and my [assumptions](reports/assumptions.md) |
 | `tests/` | Checks that the numbers are still right |
-| `powerbi/`, `salesforce/` | Data and setup steps for the next two pieces |
+| `powerbi/` | A three-page report and [how to open it](powerbi/BUILD.md) |
+| `salesforce/` | Data and setup steps for the next piece |
 
 ## What it can't tell you
 
@@ -74,7 +75,7 @@ pytest                            # checks the main numbers
 
 ## What's next
 
-- [ ] Build the Power BI report
+- [ ] Open the [Power BI report](powerbi/BUILD.md) in Power BI Desktop and add screenshots. It's built and tested, but hasn't been opened yet
 - [ ] Set up the seller list in Salesforce
 - [ ] Get feedback from someone who works in sales operations
 

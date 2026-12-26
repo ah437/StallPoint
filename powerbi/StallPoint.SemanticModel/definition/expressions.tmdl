@@ -1,0 +1,16 @@
+/// Where the data files are
+expression DataUrl = "https://raw.githubusercontent.com/ah437/StallPoint/main/powerbi/data/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 131b4cd2-e24c-5de9-a086-b6818c68fcf9
+
+/// Reads one data file, keeps the listed columns, and gives them a type and a friendly name
+expression Load =
+		(item as text, columns as list) as table =>
+		let
+			Raw = Table.PromoteHeaders(Csv.Document(Web.Contents(DataUrl, [RelativePath = item & ".csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+			Kept = Table.SelectColumns(Raw, List.Transform(columns, each _{0})),
+			Blanks = Table.ReplaceValue(Kept, "", null, Replacer.ReplaceValue, Table.ColumnNames(Kept)),
+			Typed = Table.TransformColumnTypes(Blanks, List.Transform(columns, each {_{0}, _{1}}), "en-US"),
+			Named = Table.RenameColumns(Typed, List.Transform(columns, each {_{0}, _{2}}))
+		in
+			Named
+	lineageTag: ae3a2d8e-0406-594f-b6ac-d29811a4b5a9

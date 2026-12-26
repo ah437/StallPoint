@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "StallPoint"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0c85bd57-8236-5eff-b88a-b77d78ea9784"
+  }
+}
