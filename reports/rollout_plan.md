@@ -1,6 +1,6 @@
 # Rollout plan: pilot first
 
-**Status:** a plan. It hasn't been run, and Olist isn't involved.
+Status: a plan. It hasn't been run, and Olist isn't involved.
 
 ## Phases
 
@@ -11,7 +11,7 @@
 | 3. Pilot | About 6 months to enrol 736 sellers, then 90 days | Half get a check-in, half don't | The last seller reaches day 90 |
 | 4. Decide | 2 weeks | Compare the groups using the rule below | A decision is written down |
 
-**The 6 months could be wrong.** It uses 147 signings a month, the February to May average. June to August averaged 42, which would mean about 21 months. The lead file stops in May 2018, so that drop may be missing data. Check the real pace in phase 1, before promising a date.
+The 6 months could be wrong. It uses 147 signings a month, the February to May average. June to August averaged 42, which would mean about 21 months. The lead file stops in May 2018, so that drop may be missing data. Check the real pace in phase 1, before promising a date.
 
 ## Running the pilot
 
@@ -38,10 +38,10 @@ Break-even is 8.7 points with today's assumptions. The pilot can reliably detect
 
 | | Sales ops | Rep | Head of Sales |
 | --- | --- | --- | --- |
-| Run the list and check the data | **Does it** | | |
-| Contact sellers and record a next step | Follows up | **Does it** | |
-| Protect the comparison group | **Does it** | Kept informed | Backs it up |
-| Make the final decision | Prepares it | Consulted | **Decides** |
+| Run the list and check the data | Does it | | |
+| Contact sellers and record a next step | Follows up | Does it | |
+| Protect the comparison group | Does it | Kept informed | Backs it up |
+| Make the final decision | Prepares it | Consulted | Decides |
 
 ## What to track
 

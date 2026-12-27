@@ -1,6 +1,6 @@
 # Process map: from signed to first sale
 
-The data shows when a seller signed and when they first sold. It doesn't show what Olist's team did in between, so **the current process below is an assumption**. The first job in a real project would be to check it with the people who do the work.
+The data shows when a seller signed and when they first sold. It doesn't show what Olist's team did in between, so the current process below is an assumption. The first job in a real project would be to check it with the people who do the work.
 
 ## Today (assumed)
 

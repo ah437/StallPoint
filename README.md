@@ -2,7 +2,7 @@
 
 Finds newly signed sellers who haven't made a sale yet, and gives each sales rep a weekly list of who to contact.
 
-Built on real public data from Olist, a Brazilian e-commerce company. **56% of the sellers I could track had no sale in their first 90 days.**
+Built on real public data from Olist, a Brazilian e-commerce company. 56% of the sellers I could track had no sale in their first 90 days.
 
 ![Moving the check-in day, setting next steps on the contact list, and comparing lead sources](docs/images/demo.gif)
 
@@ -37,11 +37,11 @@ Lists go to `output/`. Add `--pilot` to hold back a comparison group, or run `py
 
 ## What I found
 
-- **Stalled sellers mostly stay stalled.** Of the 374, only 53 sold something later.
-- **There's no perfect check-in day.** On day 30 you'd contact 554 sellers, but 180 of them would have sold by day 90 anyway.
-- **Social and email leads rarely sign.** They're 23% of leads but 10% of signed sellers.
-- **I couldn't predict who stalls.** Lead type showed a 24-point gap in the first test and 4 in the second, so I dropped it.
-- **Check-ins have a cost.** Under my assumptions, they need to get about 9 more sellers per 100 active to break even. Math is in the [business case](reports/business_case.md).
+- Stalled sellers mostly stay stalled. Of the 374, only 53 sold something later.
+- There's no perfect check-in day. On day 30 you'd contact 554 sellers, but 180 of them would have sold by day 90 anyway.
+- Social and email leads rarely sign. They're 23% of leads but 10% of signed sellers.
+- I couldn't predict who stalls. Lead type showed a 24-point gap in the first test and 4 in the second, so I dropped it.
+- Check-ins have a cost. Under my assumptions, they need to get about 9 more sellers per 100 active to break even. Math is in the [business case](reports/business_case.md).
 
 ## Limits
 

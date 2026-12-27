@@ -1,16 +1,16 @@
 # Power BI report
 
-Three pages: **Stalled sellers**, **Weekly work list** and **Lead sources**.
+Three pages: Stalled sellers, Weekly work list and Lead sources.
 
-**Status:** built as a Power BI project and checked by automated tests, but **not opened in Power BI Desktop yet**. That's the last step.
+Status: built as a Power BI project and checked by automated tests, but not opened in Power BI Desktop yet. That's the last step.
 
 ## Open it
 
 You need Windows and [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop), which is free.
 
 1. Download the repo and open `powerbi/StallPoint.pbip`.
-2. If it asks how to connect, pick **Anonymous**. If it asks about privacy, pick **Public**. The data is already public.
-3. Click **Refresh now**. The report is empty until you do.
+2. If it asks how to connect, pick Anonymous. If it asks about privacy, pick Public. The data is already public.
+3. Click Refresh now. The report is empty until you do.
 4. Check the numbers below, with no filters picked.
 
 | Number | Should be |
@@ -36,4 +36,4 @@ You need Windows and [Power BI Desktop](https://www.microsoft.com/power-platform
 - `Seller` has one row per signed seller, and `Lead` has one row per lead. They aren't linked, because lead source is in both.
 - `Check-in option` is a short list of days. It isn't linked to anything, so one chart can compare every day at once.
 - All the calculations are in [`Figures.tmdl`](StallPoint.SemanticModel/definition/tables/Figures.tmdl), each with a short description.
-- The report reads its files from this repo on GitHub. To use a local copy, change `Load` under **Transform data**.
+- The report reads its files from this repo on GitHub. To use a local copy, change `Load` under Transform data.

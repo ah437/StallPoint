@@ -1,6 +1,6 @@
 # Decision memo: check in with new sellers before day 90
 
-**To:** Head of Sales. **Decision needed:** approve a six-month randomized pilot of a weekly seller check-in.
+To: Head of Sales. Decision needed: approve a six-month randomized pilot of a weekly seller check-in.
 *Written as a portfolio exercise using Olist's public data. Not affiliated with Olist.*
 
 ## Recommendation
@@ -19,9 +19,9 @@
 - With assumed costs and commission, a check-in needs a lift of about 9 points to break even. See the [business case](business_case.md).
 
 ## What we considered and rejected
-- **Contact only sellers likely to stall.** Lead type separated them by 24 points in one test and 4 in another. That is not reliable enough.
-- **Predict activity from time since signing.** It did no better than a simple average, so it is left out.
-- **Drop social and email leads now.** They sign at 6.3 and 4.0 per 100, against 13.0 overall. But cost is unknown, and "unknown" sources sign at 20.7.
+- Contact only sellers likely to stall. Lead type separated them by 24 points in one test and 4 in another. That is not reliable enough.
+- Predict activity from time since signing. It did no better than a simple average, so it is left out.
+- Drop social and email leads now. They sign at 6.3 and 4.0 per 100, against 13.0 overall. But cost is unknown, and "unknown" sources sign at 20.7.
 
 ## Risks
 - Released orders may be a sample, which would overstate the stall rate.
